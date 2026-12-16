@@ -6,3 +6,6 @@ docs/refs/
 Thumbs.db
 .idea/
 .vscode/
+.neon
+node_modules/
+.env.local

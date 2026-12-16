@@ -1,3 +1,7 @@
+-- Dump de la base de datos: Sistema de Gestión de Hoteles (Decameron)
+-- PostgreSQL 14+
+-- Uso: psql "postgresql://USUARIO:PASSWORD@HOST/DB?sslmode=require" -f db/hotel_db_dump.sql
+
 CREATE TABLE hoteles (
     id SERIAL PRIMARY KEY,
     nombre VARCHAR(100) UNIQUE NOT NULL,
@@ -21,14 +25,14 @@ CREATE TABLE tipos_habitacion (
     UNIQUE (hotel_id, tipo, acomodacion)
 );
 
-CREATE OR REPLACE FUNCTION check_habitaciones_max() RETURNS TRIGGER AS \$\$
+CREATE OR REPLACE FUNCTION check_habitaciones_max() RETURNS TRIGGER AS $$
 DECLARE
     total_habitaciones INTEGER;
     max_habitaciones INTEGER;
 BEGIN
     -- Calcular la suma de habitaciones asignadas al hotel
-    SELECT SUM(cantidad) INTO total_habitaciones 
-    FROM tipos_habitacion 
+    SELECT SUM(cantidad) INTO total_habitaciones
+    FROM tipos_habitacion
     WHERE hotel_id = NEW.hotel_id;
 
     -- Si es INSERT, sumar NEW.cantidad; si es UPDATE, restar el valor anterior y sumar el nuevo
@@ -39,8 +43,8 @@ BEGIN
     END IF;
 
     -- Obtener el máximo permitido
-    SELECT numero_habitaciones INTO max_habitaciones 
-    FROM hoteles 
+    SELECT numero_habitaciones INTO max_habitaciones
+    FROM hoteles
     WHERE id = NEW.hotel_id;
 
     -- Validar
@@ -49,6 +53,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
+$$ LANGUAGE plpgsql;
 
 CREATE TRIGGER trigger_check_habitaciones
     BEFORE INSERT OR UPDATE ON tipos_habitacion

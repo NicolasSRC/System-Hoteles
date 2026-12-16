@@ -87,7 +87,8 @@ cd frontend && npm test
 
 ## Despliegue
 
-- **Backend:** Docker (`backend/Dockerfile`) en Render/Railway con PostgreSQL en Neon. Configurar `APP_KEY`, `DB_*` y `FRONTEND_URL` (CORS).
+- **Base de datos:** Neon PostgreSQL (proyecto `system-hotel-db`, rama `production`), configurado con `neon.ts` + `.neon` (ignorado en git) y `neon deploy`. El esquema se crea con las migraciones de Laravel al arrancar el backend, o cargando `db/hotel_db_dump.sql`.
+- **Backend:** Docker (`backend/Dockerfile`) en Render/Railway. Variables requeridas: `APP_KEY`, `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`, `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` y `FRONTEND_URL` (CORS).
 - **Frontend:** build estático (`npm run build` → `dist/`) en Vercel/Netlify con `VITE_API_URL` apuntando al backend y rewrite SPA a `/index.html`.
 
 Las URLs públicas se documentan aquí una vez desplegados ambos servicios.
