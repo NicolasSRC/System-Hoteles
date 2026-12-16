@@ -59,7 +59,7 @@ end note
 ## INSTRUCCIONES DE DESPLIEGUE
 Local:
 - Backend:
-  1. Clonar: `git clone https://github.com/nsrc008/hotels-system.git`.
+  1. Clonar: `git clone https://github.com/NicolasSRC/System-Hoteles.git`.
   2. Entrar: `cd backend`.
   3. Dependencias: `composer install`.
   4. Configurar `.env`:

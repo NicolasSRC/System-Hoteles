@@ -1,86 +1,218 @@
-# Backend del Sistema de Gestión de Hoteles - README
+# Backend — Sistema de Gestión de Hoteles (Decameron)
 
-Esta es la parte del "cerebro" del proyecto, hecha con Laravel. Aquí guardo la información de los hoteles y controlo todo lo que pasa detrás de escena. Te explico cómo hacerlo funcionar en tu computadora.
+API REST en **PHP 8.2 / Laravel 12** con **PostgreSQL** para administrar hoteles, sus tipos de habitación y acomodaciones.
 
-## ¿Qué hace el backend?
+## Stack
 
--   Guarda hoteles y tipos de habitaciones en una base de datos PostgreSQL.
--   Responde a las peticiones del frontend (como "dame la lista de hoteles").
--   Tiene reglas para no pasarse del número de habitaciones permitido.
+| Componente | Versión |
+|---|---|
+| PHP | ^8.2 |
+| Laravel | ^12.0 |
+| Base de datos | PostgreSQL |
+| Servidor en producción | Apache + PHP-FPM (Docker) |
+| Tests | PHPUnit |
 
-## Requisitos
+## Reglas de negocio implementadas
 
--   **Git:** Para descargar el código.
--   **Docker:** Para que todo sea fácil de correr (Opcional).
--   **Composer:** Para instalar las herramientas de PHP.
--   **PostgreSQL:** La base de datos (puedes instalarla o usar Docker).
--   **PHP 8.2:** Necesario para Laravel 12.
+| Regla | Dónde se valida |
+|---|---|
+| Nombre y NIT de hotel únicos | `hoteles.nombre UNIQUE`, `hoteles.nit UNIQUE` + `StoreHotelRequest` / `UpdateHotelRequest` |
+| Máximo de habitaciones por hotel (`numero_habitaciones`) | `StoreTipoHabitacionRequest` / `UpdateTipoHabitacionRequest` + trigger PostgreSQL `trigger_check_habitaciones` |
+| Sin tipo+acomodación repetidos en el mismo hotel | `UNIQUE (hotel_id, tipo, acomodacion)` |
+| Tipo de habitación válido (`ESTANDAR`, `JUNIOR`, `SUITE`) | CHECK `tipo_check` + validación en FormRequest |
+| Matriz tipo → acomodación | CHECK `valid_acomodacion` + validación en FormRequest |
+| Cantidad de habitaciones positiva | CHECK `tipos_habitacion_cantidad_check` |
 
-## Paso a paso para ejecutar localmente
+### Matriz tipo → acomodación permitida
 
-### 1. Entrar a la carpeta del backend
+| Tipo | Acomodaciones válidas |
+|---|---|
+| `ESTANDAR` | `SENCILLA`, `DOBLE` |
+| `JUNIOR` | `TRIPLE`, `CUADRUPLE` |
+| `SUITE` | `SENCILLA`, `DOBLE`, `TRIPLE` |
 
-1. Abre la "Terminal" (en Windows busca "cmd", en Mac o Linux usa la terminal).
-2. Ve a la carpeta del backend:
+## Arquitectura
+
 ```
-   cd backend
+Routes (routes/api.php)
+  └─ Controllers (app/Http/Controllers)
+       ├─ Form Requests (app/Http/Requests)  → validación
+       └─ Repositories (app/Repositories)    → acceso a datos vía interfaces
+            └─ Models (app/Models: Hotel, TipoHabitacion)
 ```
-### 2. Instalar las dependencias
 
-3. Escribe esto para que Composer traiga todo lo necesario:
+- **Controllers** delgados: delegan validación a Form Requests y persistencia a Repositories.
+- **Interfaces de repositorio** (`HotelRepositoryInterface`, `TipoHabitacionRepositoryInterface`) enlazadas en `AppServiceProvider` → facilita testeo y cumple inversión de dependencias (SOLID).
+- **Excepción de dominio** `UniqueConstraintViolationException` para traducir violaciones de unicidad de PostgreSQL a respuestas HTTP.
+- **Restricciones e integridad** reforzadas en la base de datos (CHECK, UNIQUE, trigger), no solo en la aplicación.
+
+## Endpoints
+
+Base URL: `/api`
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/hoteles` | Lista todos los hoteles |
+| POST | `/hoteles` | Crea un hotel |
+| GET | `/hoteles/{id}` | Detalle de un hotel (incluye `tipos_habitacion`) |
+| PUT | `/hoteles/{id}` | Actualiza un hotel |
+| DELETE | `/hoteles/{id}` | Elimina un hotel (cascada sobre sus tipos de habitación) |
+| POST | `/hoteles/{id}/habitaciones` | Crea un tipo de habitación para el hotel |
+| PUT | `/hoteles/{id}/habitaciones/{habitacion}` | Actualiza un tipo de habitación |
+| DELETE | `/hoteles/{id}/habitaciones/{habitacion}` | Elimina un tipo de habitación |
+
+### Ejemplo de payload
+
+```json
+POST /api/hoteles
+{
+  "nombre": "DECAMERON CARTAGENA",
+  "direccion": "CALLE 23 58-25",
+  "ciudad": "CARTAGENA",
+  "nit": "12345678-9",
+  "numero_habitaciones": 42
+}
 ```
-   composer install
+
+```json
+POST /api/hoteles/1/habitaciones
+{
+  "tipo": "ESTANDAR",
+  "acomodacion": "SENCILLA",
+  "cantidad": 25
+}
 ```
-### 3. Configurar la base de datos
 
-4. **Instala PostgreSQL (si no usas Docker):**
+## Ejecutar en local (paso a paso)
 
--   Descarga desde [postgresql.org](https://www.postgresql.org/download/).
--   Durante la instalación, usa el puerto `5432` y una contraseña como `mipassword123`.
+### 1. Requisitos previos
 
-5. **Crea una base de datos:**
+- PHP >= 8.2 con extensiones `pdo_pgsql`, `pgsql`, `mbstring`, `openssl`, `zip`
+- Composer
+- PostgreSQL >= 14 (pgAdmin o `psql`)
+- Git
 
--   Abre la terminal y escribe:
-  ```
-    "C:\Program Files\PostgreSQL\15\bin\psql.exe" -U postgres
-  ```
--   Usa tu contraseña (`mipassword123`), luego escribe:
-  ```
-    CREATE DATABASE hotel_db;
-    \q
-  ```
+Verifica que tienes todo:
 
-6. **Configura el archivo `.env`:**
+```bash
+php -v
+composer --version
+psql --version
+```
 
--   Copia `.env.example` a `.env`:
-  ```
-    copy .env.example .env
-  ```
+### 2. Clonar el repositorio
 
--   Abre `.env` con un editor (como Notepad) y cambia estas líneas:
-  ```
-    DB_CONNECTION=pgsql
-    DB_HOST=127.0.0.1
-    DB_PORT=5432
-    DB_DATABASE=hotel_db
-    DB_USERNAME=postgres
-    DB_PASSWORD=mipassword123
-  ```
+```bash
+git clone https://github.com/NicolasSRC/System-Hoteles.git
+cd System-Hoteles/backend
+```
 
-### 4. Crear las tablas
+### 3. Instalar dependencias
 
-7. Corre este comando para hacer las tablas:
-   ```
-   php artisan migrate
-   ```
+```bash
+composer install
+```
 
--   Si ves mensajes como "Migrated", ¡funcionó!
+### 4. Configurar variables de entorno
 
-### 5. Iniciar el backend
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-8. Inicia el servidor:
-   ```
-   php artisan serve
-   ```
+Edita `.env`:
 
--   Verás algo como "Server running on http://127.0.0.1:8000". Déjalo abierto.
+```env
+APP_URL=http://localhost:8000
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=hotel_db
+DB_USERNAME=postgres
+DB_PASSWORD=tu_password
+```
+
+### 5. Crear la base de datos
+
+Opción A — **desde el dump entregado** (recomendado para revisión):
+
+```bash
+createdb -U postgres hotel_db
+psql -U postgres -d hotel_db -f ../db/hotel_db_dump.sql
+```
+
+Opción B — **con migraciones**:
+
+```bash
+php artisan migrate
+```
+
+### 6. Levantar el servidor
+
+```bash
+php artisan serve
+```
+
+La API queda disponible en `http://localhost:8000/api/hoteles`.
+
+## Tests
+
+Los tests usan PostgreSQL (no SQLite, por el trigger y las constraints). Configura `.env.testing` o las variables de entorno y ejecuta:
+
+```bash
+php artisan test
+```
+
+> En CI los tests corren con `./vendor/bin/phpunit --configuration phpunit.xml` contra un servicio PostgreSQL.
+
+## Despliegue con Docker
+
+El backend incluye `Dockerfile` (PHP 8.2 + Apache + `pdo_pgsql`) y `entrypoint.sh`:
+
+- Al arrancar, ejecuta `php artisan migrate --force && php artisan db:seed --force` una sola vez (crea `database/.migrations_loaded`).
+- Inicia Apache en `$PORT` (Render inyecta `PORT` automáticamente).
+
+Construir y ejecutar:
+
+```bash
+docker build -t hotels-backend .
+docker run -p 8080:80 \
+  -e DB_HOST=host.docker.internal \
+  -e DB_PORT=5432 \
+  -e DB_DATABASE=hotel_db \
+  -e DB_USERNAME=postgres \
+  -e DB_PASSWORD=tu_password \
+  hotels-backend
+```
+
+### Producción (Render)
+
+- Servicio web desde `backend/Dockerfile`, raíz del repo o directorio `backend`.
+- Variables requeridas: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `PORT`.
+- El backend desplegado actualmente: `https://hotel-backend-p2em.onrender.com`.
+
+## Estructura relevante
+
+```
+backend/
+├── app/
+│   ├── Exceptions/UniqueConstraintViolationException.php
+│   ├── Http/Controllers/HotelController.php
+│   ├── Http/Controllers/TipoHabitacionController.php
+│   ├── Http/Requests/*Request.php
+│   ├── Models/Hotel.php, TipoHabitacion.php
+│   └── Repositories/*.php
+├── database/
+│   ├── migrations/        # incluye trigger check_habitaciones_max
+│   ├── factories/
+│   └── seeders/
+├── routes/api.php
+├── tests/Feature/         # HotelControllerTest, TipoHabitacionControllerTest
+├── Dockerfile
+└── entrypoint.sh
+```
+
+## Notas
+
+- Los catálogos (tipos de habitación y acomodaciones) están fijados por las reglas del negocio; no existe CRUD de administración para ellos.
+- La validación de reglas vive en dos capas: aplicación (Form Requests) y base de datos (constraints/trigger), por lo que cualquier operación es segura incluso si se ejecuta SQL directamente.

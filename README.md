@@ -1,42 +1,95 @@
-# Sistema de Gestión de Hoteles - README General
+# Sistema de Gestión de Hoteles — Decameron
 
-Este es un proyecto que hice para ayudar a gestionar hoteles. Tiene dos partes: el "backend" (que guarda y organiza la información como una base de datos) y el "frontend" (la parte que ves en la pantalla, como listas y formularios). Usé Laravel para el backend y React para el frontend, y todo está guardado en la nube con Render. Aquí te explico cómo funciona y cómo hacerlo funcionar tú misma.
+Aplicación web para que el área de operaciones hoteleras registre los hoteles de la compañía (datos básicos y tributarios) y asigne a cada hotel sus tipos de habitación y acomodaciones, respetando las reglas de negocio:
 
-## ¿Qué hace este proyecto?
+- **Estándar** → Sencilla o Doble
+- **Junior** → Triple o Cuádruple
+- **Suite** → Sencilla, Doble o Triple
 
-- **Hoteles:** Puedes agregar, ver, editar y eliminar hoteles con detalles como nombre, dirección, ciudad, NIT y número de habitaciones.
-- **Tipos de habitación:** Cada hotel tiene tipos de habitaciones (como "Estándar", "Junior" o "Suite") con acomodaciones (sencilla, doble, etc.) y cantidades.
-- **Reglas:** Hay una regla especial que no deja agregar más habitaciones de las que el hotel tiene en total.
+La suma de habitaciones configuradas nunca puede superar el máximo definido para el hotel, no se permiten hoteles duplicados (nombre/NIT) ni combinaciones repetidas de tipo + acomodación dentro de un mismo hotel.
 
-## Estructura del proyecto
+## Arquitectura
 
-- **backend/**: Aquí está el cerebro del proyecto, hecho con Laravel. Maneja la base de datos y responde a las peticiones del frontend.
-- **frontend/**: Aquí está la cara bonita, hecha con React. Muestra la información y te deja interactuar con ella.
-- **Base de datos/**: Usamos PostgreSQL para guardar todo.
+Proyecto **desacoplado** formado por dos aplicaciones independientes:
 
-## Requisitos para ejecutarlo
+| Carpeta | Tecnología | Rol |
+|---|---|---|
+| `backend/` | PHP 8.2 + Laravel 12 + PostgreSQL | API REST (`/api/...`) |
+| `frontend/` | React 19 + TypeScript + Vite | SPA que consume la API |
+| `db/` | PostgreSQL | `hotel_db_dump.sql` listo para instalar |
+| `docs/` | Markdown + UML | Documentación funcional y técnica |
+| `.github/workflows/` | GitHub Actions | CI (tests backend + lint/tests frontend) |
 
-Necesitarás estas herramientas en tu computadora:
+Documentación detallada:
 
-1. **Git:** Para descargar el código (es como una caja fuerte para programadores).
-2. **Docker:** Para hacer que todo funcione como en una cajita mágica.
-3. **Composer:** Para el backend (es como un ayudante para instalar cosas en PHP).
-4. **Node.js y npm:** Para el frontend (como Lego para construir la pantalla).
+- [`backend/README.md`](backend/README.md) — API, reglas, endpoints, despliegue Docker.
+- [`frontend/README.md`](frontend/README.md) — stack, scripts, estructura, tests.
+- [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) — casos de uso y requisitos.
+- [`docs/diagrama-uml.png`](docs/diagrama-uml.png) — diagrama UML.
+- [`docs/INFORME-ESTADO.md`](docs/INFORME-ESTADO.md) — informe de estado actual y mejoras.
 
-## Cómo ejecutarlo
+## Inicio rápido (paso a paso)
 
-### Paso 1: Descargar el proyecto
+### Requisitos
 
-1. Abre la "Terminal" (en Windows busca "cmd" o "PowerShell", en Mac o Linux usa la terminal).
-2. Escribe esto para descargar el proyecto:
+- PHP >= 8.2 con `pdo_pgsql`
+- Composer
+- PostgreSQL >= 14
+- Node.js >= 20 y npm
+
+### 1. Clonar
+
+```bash
+git clone https://github.com/NicolasSRC/System-Hoteles.git
+cd System-Hoteles
 ```
-git clone https://github.com/nsrc008/hotels-system.git
+
+### 2. Base de datos
+
+```bash
+createdb -U postgres hotel_db
+psql -U postgres -d hotel_db -f db/hotel_db_dump.sql
 ```
-4. Entra a la carpeta:
 
+### 3. Backend
 
-### Paso 2: Preparar el backend
-- Mira el archivo **README-backend.md** en la carpeta `backend/`. Ahí te explico cómo hacer que el cerebro funcione.
+```bash
+cd backend
+composer install
+cp .env.example .env
+php artisan key:generate
+# editar .env con tus credenciales de PostgreSQL (DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD)
+php artisan serve
+```
 
-### Paso 3: Preparar el frontend
-- Mira el archivo **README-frontend.md** en la carpeta `frontend/`. Ahí te explico cómo hacer la parte bonita.
+API en `http://localhost:8000/api/hoteles`.
+
+### 4. Frontend
+
+```bash
+cd ../frontend
+npm install
+# crear .env.local con: VITE_API_URL=http://localhost:8000/api
+npm run dev
+```
+
+App en `http://localhost:5173`.
+
+## Tests
+
+```bash
+# Backend (requiere PostgreSQL)
+cd backend && php artisan test
+
+# Frontend
+cd frontend && npm test
+```
+
+## Despliegue
+
+- **Backend:** Docker (`backend/Dockerfile`) en Render — `https://hotel-backend-p2em.onrender.com`
+- **Frontend:** build estático (`npm run build` → `dist/`) con `VITE_API_URL` apuntando al backend.
+
+## Repositorio
+
+`https://github.com/NicolasSRC/System-Hoteles.git`
