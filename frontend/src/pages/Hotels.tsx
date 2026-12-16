@@ -45,25 +45,28 @@ const Hotels: React.FC = () => {
             Sistema de gestión hotelera
           </span>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.1] text-cream-50 sm:text-5xl">
-            Administra hoteles y su inventario de habitaciones
+            Administra hoteles y su{" "}
+            <em className="font-normal italic text-gold-300">
+              inventario de habitaciones
+            </em>
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-300 sm:text-base">
-            Desde este panel puedes registrar cada hotel con su capacidad máxima
-            de habitaciones y distribuirla en tipos de habitación —Estándar,
-            Junior y Suite— con las acomodaciones permitidas para cada uno. El
-            sistema valida automáticamente que la suma no supere el total del
-            hotel.
+            Desde este panel se puede registrar cada hotel con su capacidad
+            máxima de habitaciones y distribuirla en tipos de habitación
+            —Estándar, Junior y Suite— con las acomodaciones permitidas para
+            cada uno. El sistema valida automáticamente que la suma no supere el
+            total del hotel.
           </p>
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-300">
-            <span>1. Registra el hotel y su capacidad</span>
+            <span>1. Registro del hotel y su capacidad</span>
             <span className="text-gold-500" aria-hidden="true">
               ·
             </span>
-            <span>2. Asigna tipos de habitación</span>
+            <span>2. Asignación de tipos de habitación</span>
             <span className="text-gold-500" aria-hidden="true">
               ·
             </span>
-            <span>3. Controla el cupo disponible</span>
+            <span>3. Control del cupo disponible</span>
           </div>
         </div>
       </section>

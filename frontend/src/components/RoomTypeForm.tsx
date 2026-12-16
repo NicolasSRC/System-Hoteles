@@ -96,7 +96,7 @@ const RoomTypeForm: React.FC<RoomTypeFormProps> = ({
             {roomType ? "Editar" : "Agregar"} Tipo de Habitación
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-500">
-            Define la categoría, la acomodación y cuántas habitaciones de este
+            Defina la categoría, la acomodación y cuántas habitaciones de este
             tipo tendrá el hotel.
           </p>
         </div>

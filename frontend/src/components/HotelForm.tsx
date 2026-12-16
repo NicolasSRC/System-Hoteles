@@ -111,8 +111,8 @@ const HotelForm: React.FC<HotelFormProps> = ({ hotel, onSave }) => {
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-500">
             {hotel
-              ? "Actualiza la información general de la propiedad."
-              : "Completa los datos básicos para registrar una nueva propiedad."}
+              ? "Actualice la información general de la propiedad."
+              : "Complete los datos básicos para registrar una nueva propiedad."}
           </p>
         </div>
 

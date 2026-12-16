@@ -265,7 +265,7 @@ const HotelDetail: React.FC = () => {
               Sin tipos de habitación configurados
             </h3>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
-              Agrega el primer tipo de habitación para distribuir las{" "}
+              Agregue el primer tipo de habitación para distribuir las{" "}
               {hotel.numero_habitaciones} habitaciones disponibles del hotel.
             </p>
           </div>
@@ -361,7 +361,7 @@ const HotelDetail: React.FC = () => {
         <Alert
           isOpen={showRoomConfirm !== null}
           onClose={() => setShowRoomConfirm(null)}
-          message="¿Seguro que quieres eliminar este tipo de habitación?"
+          message="¿Seguro que desea eliminar este tipo de habitación?"
           onConfirm={() => confirmDeleteRoomType(showRoomConfirm!)}
           isConfirmation={true}
         />

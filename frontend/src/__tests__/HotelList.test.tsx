@@ -84,7 +84,7 @@ describe('HotelList', () => {
     }, { timeout: 2000 });
 
     fireEvent.click(screen.getByTestId('delete-hotel-1'));
-    expect(screen.getByText('¿Seguro que quieres eliminar este hotel?')).toBeInTheDocument();
+    expect(screen.getByText('¿Seguro que desea eliminar este hotel?')).toBeInTheDocument();
   });
 
   it('elimina un hotel al confirmar', async () => {

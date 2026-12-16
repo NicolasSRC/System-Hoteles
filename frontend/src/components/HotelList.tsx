@@ -77,7 +77,7 @@ const HotelList: React.FC = () => {
             Lista de Hoteles
           </h2>
           <p className="mt-2 max-w-md text-sm text-ink-500">
-            Selecciona un hotel para administrar sus tipos de habitación.
+            Seleccione un hotel para administrar sus tipos de habitación.
           </p>
         </div>
         <button
@@ -143,7 +143,7 @@ const HotelList: React.FC = () => {
             Aún no hay hoteles registrados
           </h3>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-500">
-            Usa el botón «Agregar Hotel» para crear tu primera propiedad y
+            Use el botón «Agregar Hotel» para crear la primera propiedad y
             comenzar a configurar sus habitaciones.
           </p>
         </div>
@@ -239,7 +239,7 @@ const HotelList: React.FC = () => {
       <Alert
         isOpen={showConfirm !== null}
         onClose={() => setShowConfirm(null)}
-        message="¿Seguro que quieres eliminar este hotel?"
+        message="¿Seguro que desea eliminar este hotel?"
         onConfirm={() => confirmDelete(showConfirm!)}
         isConfirmation={true}
       />
