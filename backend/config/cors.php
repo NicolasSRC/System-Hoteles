@@ -19,7 +19,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['https://hotel-frontend-8xb9.onrender.com', 'http://localhost:5173'],
+    // Orígenes permitidos, separados por coma en la variable de entorno FRONTEND_URL.
+    // Ejemplo: FRONTEND_URL=https://mi-frontend.vercel.app,http://localhost:5173
+    'allowed_origins' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('FRONTEND_URL', 'http://localhost:5173,http://127.0.0.1:5173'))
+    ))),
 
     'allowed_origins_patterns' => [],
 

@@ -188,8 +188,8 @@ docker run -p 8080:80 \
 ### Producción (Render)
 
 - Servicio web desde `backend/Dockerfile`, raíz del repo o directorio `backend`.
-- Variables requeridas: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `PORT`.
-- El backend desplegado actualmente: `https://hotel-backend-p2em.onrender.com`.
+- Variables requeridas: `APP_KEY` (recomendado definirla en el panel, p. ej. `base64:...`), `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `PORT` (lo inyecta Render).
+- `FRONTEND_URL`: orígenes permitidos por CORS separados por coma (p. ej. `https://mi-frontend.vercel.app`). Por defecto permite `http://localhost:5173` y `http://127.0.0.1:5173`.
 
 ## Estructura relevante
 

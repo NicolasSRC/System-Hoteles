@@ -87,8 +87,10 @@ cd frontend && npm test
 
 ## Despliegue
 
-- **Backend:** Docker (`backend/Dockerfile`) en Render — `https://hotel-backend-p2em.onrender.com`
-- **Frontend:** build estático (`npm run build` → `dist/`) con `VITE_API_URL` apuntando al backend.
+- **Backend:** Docker (`backend/Dockerfile`) en Render/Railway con PostgreSQL en Neon. Configurar `APP_KEY`, `DB_*` y `FRONTEND_URL` (CORS).
+- **Frontend:** build estático (`npm run build` → `dist/`) en Vercel/Netlify con `VITE_API_URL` apuntando al backend y rewrite SPA a `/index.html`.
+
+Las URLs públicas se documentan aquí una vez desplegados ambos servicios.
 
 ## Repositorio
 

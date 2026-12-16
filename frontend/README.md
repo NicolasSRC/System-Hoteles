@@ -118,17 +118,14 @@ frontend/
 npm run build
 ```
 
-Genera `dist/`. Para producción define `VITE_API_URL` en `.env.production`:
-
-```env
-VITE_API_URL=https://hotel-backend-p2em.onrender.com/api/
-```
+Genera `dist/`. La URL del backend se inyecta en build mediante la variable `VITE_API_URL` (ver `.env.production.example`); no se versiona ningún `.env.production`.
 
 Despliegue típico: cualquier hosting estático (Vercel, Netlify, Render Static Site, etc.) con:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- Variable de entorno: `VITE_API_URL` con la URL pública del backend.
+- Variable de entorno: `VITE_API_URL` con la URL pública del backend (p. ej. `https://tu-backend.onrender.com/api`)
+- Rewrite SPA a `/index.html` (ya incluido para Vercel en `vercel.json`; en Netlify añadir `public/_redirects` con `/* /index.html 200`)
 
 ## Notas
 
