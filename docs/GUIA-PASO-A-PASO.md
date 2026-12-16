@@ -233,6 +233,12 @@ php artisan test
 Arquitectura de referencia: **Neon** (PostgreSQL) + **Render** (backend Docker) + **Vercel** (frontend).
 Alternativas equivalentes: Railway o Fly.io para el backend, Netlify o Cloudflare Pages para el frontend.
 
+> **Despliegue ya publicado de este repositorio:**
+> - Frontend: **https://system-hoteles.vercel.app/**
+> - Backend: **https://system-hoteles.onrender.com** (API en `/api/hoteles`)
+>
+> Las secciones 4.1 a 4.4 explican cómo reproducirlo desde cero; si solo quieres usarlo, abre la URL del frontend.
+
 > Antes de empezar: confirma que el repositorio `https://github.com/NicolasSRC/System-Hoteles.git` sea **público**.
 
 ### 4.1 Base de datos en Neon (PostgreSQL gratis)
@@ -271,15 +277,15 @@ Alternativas equivalentes: Railway o Fly.io para el backend, Netlify o Cloudflar
    | `SESSION_DRIVER` | `file` |
    | `CACHE_STORE` | `file` |
    | `QUEUE_CONNECTION` | `sync` |
-   | `FRONTEND_URL` | se completa en el paso 4.4 |
+   | `FRONTEND_URL` | `https://system-hoteles.vercel.app` (ver paso 4.4) |
 
    Para generar el `APP_KEY` sin tener PHP instalado, con Docker:
    ```bash
    docker run --rm php:8.2-cli -r "echo 'base64:'.base64_encode(random_bytes(32));"
    ```
 5. **No** definas `PORT`: Render lo asigna automáticamente y el contenedor ya está preparado para usarlo (escucha en `$PORT`).
-6. Pulsa **Create Web Service** y espera a que el despliegue termine. Copia la URL pública (ej. `https://mi-backend.onrender.com`).
-7. Verifica: abre `https://mi-backend.onrender.com/api/hoteles`. Debe responder `[]`. (En plan gratuito la primera petición puede tardar ~50 segundos mientras despierta el servicio.)
+6. Pulsa **Create Web Service** y espera a que el despliegue termine. Copia la URL pública (en este proyecto: `https://system-hoteles.onrender.com`).
+7. Verifica: abre `https://system-hoteles.onrender.com/api/hoteles`. Debe responder `[]`. (En plan gratuito la primera petición puede tardar ~50 segundos mientras despierta el servicio.)
 
 ### 4.3 Frontend en Vercel (React/Vite)
 
@@ -288,17 +294,17 @@ Alternativas equivalentes: Railway o Fly.io para el backend, Netlify o Cloudflar
 3. Configuración:
    - **Root Directory:** `frontend`
    - **Framework Preset:** Vite (build `npm run build`, output `dist`)
-   - **Environment Variable:** `VITE_API_URL` = `https://mi-backend.onrender.com/api`
+   - **Environment Variable:** `VITE_API_URL` = `https://system-hoteles.onrender.com/api`
 4. El archivo `frontend/vercel.json` ya incluye el rewrite para que recargar en `/hoteles/1` no dé error 404.
-5. Pulsa **Deploy** y copia la URL pública (ej. `https://mi-frontend.vercel.app`).
+5. Pulsa **Deploy** y copia la URL pública (en este proyecto: `https://system-hoteles.vercel.app/`).
 
 > Las variables de Vite se incrustan al construir: si cambias `VITE_API_URL`, debes hacer **Redeploy**.
 
 ### 4.4 Conectar frontend y backend (CORS)
 
-1. Vuelve a Render → tu servicio backend → **Environment** → edita `FRONTEND_URL` con la URL del frontend (sin barra final), por ejemplo:
+1. Vuelve a Render → tu servicio backend → **Environment** → edita `FRONTEND_URL` con la URL del frontend (sin barra final; el backend también tolera barras finales):
    ```
-   FRONTEND_URL=https://mi-frontend.vercel.app
+   FRONTEND_URL=https://system-hoteles.vercel.app
    ```
    (Puedes permitir varias separadas por coma.)
 2. Guarda: Render redeploya automáticamente.
@@ -306,7 +312,7 @@ Alternativas equivalentes: Railway o Fly.io para el backend, Netlify o Cloudflar
 
 ### 4.5 Documentar las URLs
 
-Actualiza el `README.md` (sección *Despliegue*) con las URLs públicas del backend y del frontend para que queden en la entrega.
+Las URLs públicas ya están registradas en el `README.md` (sección *Despliegue*): frontend `https://system-hoteles.vercel.app/` y backend `https://system-hoteles.onrender.com`. Al hacer `git push` a `main`, Vercel y Render vuelven a desplegar automáticamente.
 
 ---
 

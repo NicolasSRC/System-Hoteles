@@ -87,11 +87,24 @@ cd frontend && npm test
 
 ## Despliegue
 
-- **Base de datos:** Neon PostgreSQL (proyecto `system-hotel-db`, rama `production`), configurado con `neon.ts` + `.neon` (ignorado en git) y `neon deploy`. El esquema se crea con las migraciones de Laravel al arrancar el backend, o cargando `db/hotel_db_dump.sql`.
-- **Backend:** Docker (`backend/Dockerfile`) en Render/Railway. Variables requeridas: `APP_KEY`, `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`, `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` y `FRONTEND_URL` (CORS).
-- **Frontend:** build estático (`npm run build` → `dist/`) en Vercel/Netlify con `VITE_API_URL` apuntando al backend y rewrite SPA a `/index.html`.
+### URLs públicas
 
-Las URLs públicas se documentan aquí una vez desplegados ambos servicios.
+| Servicio | URL |
+|---|---|
+| Frontend (Vercel) | https://system-hoteles.vercel.app/ |
+| Backend / API (Render) | https://system-hoteles.onrender.com/api/hoteles |
+| Salud del backend | https://system-hoteles.onrender.com/up |
+| Repositorio | https://github.com/NicolasSRC/System-Hoteles.git |
+
+> El plan gratuito de Render suspende el backend por inactividad: la primera petición puede tardar ~50 segundos.
+
+### Servicios
+
+- **Base de datos:** Neon PostgreSQL (proyecto `system-hotel-db`, rama `production`), configurado con `neon.ts` + `.neon` (ignorado en git) y `neon deploy`. El esquema se crea con las migraciones de Laravel al arrancar el backend, o cargando `db/hotel_db_dump.sql`.
+- **Backend:** Docker (`backend/Dockerfile`) en Render. Variables requeridas: `APP_KEY`, `DB_CONNECTION=pgsql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE=require`, `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync` y `FRONTEND_URL=https://system-hoteles.vercel.app` (CORS; se toleran barras finales y varios orígenes separados por coma).
+- **Frontend:** build estático (`npm run build` → `dist/`) en Vercel con `VITE_API_URL=https://system-hoteles.onrender.com/api` y rewrite SPA a `/index.html` (`frontend/vercel.json`).
+
+Las instrucciones detalladas (instalación local, dump y despliegue) están en [`docs/GUIA-PASO-A-PASO.md`](docs/GUIA-PASO-A-PASO.md).
 
 ## Repositorio
 

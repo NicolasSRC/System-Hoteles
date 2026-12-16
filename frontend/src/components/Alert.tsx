@@ -1,4 +1,5 @@
-import React from 'react';
+import React from "react";
+import { FaExclamationTriangle, FaRegQuestionCircle } from "react-icons/fa";
 
 // Props para el componente Alert
 interface AlertProps {
@@ -10,50 +11,80 @@ interface AlertProps {
 }
 
 // Componente reusable para mostrar alertas o confirmaciones en un modal
-const Alert: React.FC<AlertProps> = ({ isOpen, onClose, message, onConfirm, isConfirmation = false }) => {
+const Alert: React.FC<AlertProps> = ({
+  isOpen,
+  onClose,
+  message,
+  onConfirm,
+  isConfirmation = false,
+}) => {
   if (!isOpen) return null; // No renderiza nada si no está abierto
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content">
+    <div
+      className="modal-overlay"
+      role="alertdialog"
+      aria-modal="true"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="modal-content modal-sm text-center">
         {/* Botón de cerrar en la esquina superior derecha */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl focus:outline-none"
+          className="modal-close"
+          aria-label="Cerrar"
         >
           ×
         </button>
+
+        <div
+          className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ring-8 ${
+            isConfirmation
+              ? "bg-gold-100 text-gold-700 ring-gold-50"
+              : "bg-red-50 text-red-600 ring-red-50/70"
+          }`}
+        >
+          {isConfirmation ? (
+            <FaRegQuestionCircle className="text-2xl" />
+          ) : (
+            <FaExclamationTriangle className="text-2xl" />
+          )}
+        </div>
+
         {/* Título dinámico según el tipo de alerta */}
-        <h2 className={`text-2xl font-semibold mb-4 ${isConfirmation ? 'text-blue-600' : 'text-red-600'}`}>
-          {isConfirmation ? 'Confirmación' : 'Error'}
+        <h2
+          className={`mb-2 text-2xl font-semibold ${
+            isConfirmation ? "text-ink-900" : "text-red-600"
+          }`}
+        >
+          {isConfirmation ? "Confirmación" : "Error"}
         </h2>
-        <p className="text-gray-800 mb-4">{message}</p>
-        <div className="flex space-x-4">
+        <p className="mb-6 text-sm leading-relaxed text-ink-600">{message}</p>
+
+        <div className="flex flex-col-reverse gap-3 sm:flex-row">
           {isConfirmation ? (
             <>
               {/* Botones para confirmación */}
+              <button type="button" onClick={onClose} className="btn-outline flex-1">
+                Cancelar
+              </button>
               <button
+                type="button"
                 onClick={() => {
                   if (onConfirm) onConfirm();
                   onClose();
                 }}
-                className="w-1/2 bg-blue-500 hover:bg-blue-600 text-white p-2 rounded transition duration-200"
+                className="btn-dark flex-1"
               >
                 Confirmar
-              </button>
-              <button
-                onClick={onClose}
-                className="w-1/2 bg-gray-500 hover:bg-gray-600 text-white p-2 rounded transition duration-200"
-              >
-                Cancelar
               </button>
             </>
           ) : (
             /* Botón único para errores */
-            <button
-              onClick={onClose}
-              className="w-full bg-red-500 hover:bg-red-600 text-white p-2 rounded transition duration-200"
-            >
+            <button type="button" onClick={onClose} className="btn-danger w-full">
               Cerrar
             </button>
           )}

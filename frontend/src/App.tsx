@@ -20,16 +20,17 @@ const App: React.FC = () => {
       </Router>
       {/* Contenedor de notificaciones de react-toastify, ubicado en la esquina inferior derecha */}
       <ToastContainer
-        position="bottom-right" // Posición fija en la parte inferior derecha
-        autoClose={3000} // Tiempo en milisegundos antes de cerrar automáticamente
-        hideProgressBar={false} // Muestra la barra de progreso
-        newestOnTop={false} // Nuevas notificaciones no se apilan encima
-        closeOnClick // Cierra al hacer clic
-        rtl={false} // Dirección de izquierda a derecha
-        pauseOnFocusLoss // Pausa al perder el foco
-        draggable // Permite arrastrar
-        pauseOnHover // Pausa al pasar el mouse
-        theme="light" // Tema claro por defecto
+        position="bottom-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        limit={4}
       />
     </>
   );

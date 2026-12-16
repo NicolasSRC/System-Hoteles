@@ -3,6 +3,14 @@ import { createHotel, updateHotel } from "../services/api";
 import type { Hotel } from "../services/api";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import {
+  FaBed,
+  FaCity,
+  FaHotel,
+  FaIdCard,
+  FaMapMarkerAlt,
+  FaRegSave,
+} from "react-icons/fa";
 
 // Props para el componente HotelForm
 interface HotelFormProps {
@@ -75,100 +83,148 @@ const HotelForm: React.FC<HotelFormProps> = ({ hotel, onSave }) => {
       });
   };
 
+  const fieldLabel = (
+    text: string,
+    icon: React.ReactNode,
+    htmlFor: string
+  ) => (
+    <label htmlFor={htmlFor} className="field-label">
+      <span className="text-gold-600">{icon}</span>
+      <span>{text}</span>
+      <span className="text-gold-600" aria-hidden="true">
+        *
+      </span>
+    </label>
+  );
+
   return (
-    <div className="max-w-lg mx-auto p-6 bg-white rounded-xl shadow-lg">
-      <form onSubmit={handleSubmit}>
+    <div className="w-full">
+      <form onSubmit={handleSubmit} noValidate={false}>
         {/* Encabezado con título dinámico */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">
+        <div className="mb-7 pr-10">
+          <span className="eyebrow">
+            <span className="h-px w-5 bg-gold-500" />
+            Ficha del hotel
+          </span>
+          <h2 className="mt-2 text-3xl font-semibold text-ink-900">
             {hotel ? "Editar Hotel" : "Agregar Hotel"}
           </h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-500">
+            {hotel
+              ? "Actualiza la información general de la propiedad."
+              : "Completa los datos básicos para registrar una nueva propiedad."}
+          </p>
         </div>
 
         {/* Campos del formulario */}
-        <div className="space-y-5">
-          <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Nombre
-            </label>
-            <input
-              type="text"
-              placeholder="Ingrese el nombre del hotel"
-              name="nombre"
-              value={formData.nombre}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
+        <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            {fieldLabel("Nombre", <FaHotel />, "hotel-nombre")}
+            <div className="relative">
+              <FaHotel className="field-icon" />
+              <input
+                id="hotel-nombre"
+                type="text"
+                placeholder="Ingrese el nombre del hotel"
+                name="nombre"
+                value={formData.nombre}
+                onChange={handleChange}
+                required
+                autoComplete="organization"
+                className="field-control pl-11"
+              />
+            </div>
+          </div>
+
+          <div className="sm:col-span-2">
+            {fieldLabel("Dirección", <FaMapMarkerAlt />, "hotel-direccion")}
+            <div className="relative">
+              <FaMapMarkerAlt className="field-icon" />
+              <input
+                id="hotel-direccion"
+                type="text"
+                placeholder="Ingrese la dirección del hotel"
+                name="direccion"
+                value={formData.direccion}
+                onChange={handleChange}
+                required
+                autoComplete="street-address"
+                className="field-control pl-11"
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Dirección
-            </label>
-            <input
-              type="text"
-              placeholder="Ingrese la dirección del hotel"
-              name="direccion"
-              value={formData.direccion}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
+            {fieldLabel("Ciudad", <FaCity />, "hotel-ciudad")}
+            <div className="relative">
+              <FaCity className="field-icon" />
+              <input
+                id="hotel-ciudad"
+                type="text"
+                placeholder="Ingrese la ciudad"
+                name="ciudad"
+                value={formData.ciudad}
+                onChange={handleChange}
+                required
+                autoComplete="address-level2"
+                className="field-control pl-11"
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Ciudad
-            </label>
-            <input
-              type="text"
-              placeholder="Ingrese la ciudad"
-              name="ciudad"
-              value={formData.ciudad}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
+            {fieldLabel("NIT", <FaIdCard />, "hotel-nit")}
+            <div className="relative">
+              <FaIdCard className="field-icon" />
+              <input
+                id="hotel-nit"
+                type="text"
+                placeholder="Ingrese el NIT del hotel"
+                name="nit"
+                value={formData.nit}
+                onChange={handleChange}
+                required
+                className="field-control pl-11"
+              />
+            </div>
           </div>
 
-          <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              NIT
-            </label>
-            <input
-              type="text"
-              placeholder="Ingrese el NIT del hotel"
-              name="nit"
-              value={formData.nit}
-              onChange={handleChange}
-              required
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
+          <div className="sm:col-span-2">
+            {fieldLabel(
+              "Número de Habitaciones",
+              <FaBed />,
+              "hotel-habitaciones"
+            )}
+            <div className="relative">
+              <FaBed className="field-icon" />
+              <input
+                id="hotel-habitaciones"
+                type="number"
+                placeholder="Ingrese el número de habitaciones"
+                name="numero_habitaciones"
+                value={formData.numero_habitaciones}
+                onChange={handleChange}
+                required
+                min="1"
+                className="field-control pl-11"
+              />
+            </div>
+            <p className="mt-1.5 text-xs text-ink-400">
+              Capacidad máxima de habitaciones que podrá distribuir el hotel.
+            </p>
           </div>
+        </div>
 
-          <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Número de Habitaciones
-            </label>
-            <input
-              type="number"
-              placeholder="Ingrese el número de habitaciones"
-              name="numero_habitaciones"
-              value={formData.numero_habitaciones}
-              onChange={handleChange}
-              required
-              min="1"
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
-          </div>
-          <br></br>
-          {/* Botón de guardar */}
-          <button
-            type="submit"
-            className="p-2 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none"
-          >
-            Guardar
+        {/* Acciones */}
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-ink-900/[0.07] pt-6 sm:flex-row">
+          {onSave && (
+            <button type="button" onClick={onSave} className="btn-outline sm:flex-1">
+              Cancelar
+            </button>
+          )}
+          <button type="submit" className="btn-gold sm:flex-1">
+            <FaRegSave />
+            <span>Guardar</span>
           </button>
         </div>
       </form>

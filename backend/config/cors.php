@@ -22,7 +22,7 @@ return [
     // Orígenes permitidos, separados por coma en la variable de entorno FRONTEND_URL.
     // Ejemplo: FRONTEND_URL=https://mi-frontend.vercel.app,http://localhost:5173
     'allowed_origins' => array_values(array_filter(array_map(
-        'trim',
+        static fn (string $origin): string => rtrim(trim($origin), '/'),
         explode(',', (string) env('FRONTEND_URL', 'http://localhost:5173,http://127.0.0.1:5173'))
     ))),
 

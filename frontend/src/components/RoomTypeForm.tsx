@@ -1,8 +1,18 @@
 import React, { useState, useEffect } from "react";
 import { createRoomType, updateRoomType } from "../services/api";
-import type { Acomodacion, RoomType, RoomTypeData, TipoHabitacion } from "../services/api";
-import { ACOMODACIONES_POR_TIPO, TIPO_LABEL, TIPOS_HABITACION } from "../constants/roomTypes";
+import type {
+  Acomodacion,
+  RoomType,
+  RoomTypeData,
+  TipoHabitacion,
+} from "../services/api";
+import {
+  ACOMODACIONES_POR_TIPO,
+  TIPO_LABEL,
+  TIPOS_HABITACION,
+} from "../constants/roomTypes";
 import { toast } from "react-toastify";
+import { FaBed, FaRegSave, FaUserFriends } from "react-icons/fa";
 
 // Props para el componente RoomTypeForm
 interface RoomTypeFormProps {
@@ -74,85 +84,137 @@ const RoomTypeForm: React.FC<RoomTypeFormProps> = ({
   };
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-white rounded-xl shadow-lg">
+    <div className="w-full">
       <form onSubmit={handleSubmit}>
         {/* Encabezado con título dinámico */}
-        <div className="mb-6">
-          <h3 className="text-2xl font-bold text-gray-800 tracking-tight">
+        <div className="mb-7 pr-10">
+          <span className="eyebrow">
+            <span className="h-px w-5 bg-gold-500" />
+            Inventario
+          </span>
+          <h3 className="mt-2 text-3xl font-semibold text-ink-900">
             {roomType ? "Editar" : "Agregar"} Tipo de Habitación
           </h3>
+          <p className="mt-2 text-sm leading-relaxed text-ink-500">
+            Define la categoría, la acomodación y cuántas habitaciones de este
+            tipo tendrá el hotel.
+          </p>
         </div>
 
         {/* Campos del formulario */}
         <div className="space-y-5">
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Tipo
+            <label htmlFor="room-tipo" className="field-label">
+              <span className="text-gold-600">
+                <FaBed />
+              </span>
+              <span>Tipo</span>
+              <span className="text-gold-600" aria-hidden="true">
+                *
+              </span>
             </label>
-            <select
-              value={formData.tipo}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  tipo: e.target.value as TipoHabitacion,
-                })
-              }
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            >
-              {TIPOS_HABITACION.map((tipo) => (
-                <option key={tipo} value={tipo}>
-                  {TIPO_LABEL[tipo]}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <FaBed className="field-icon" />
+              <select
+                id="room-tipo"
+                value={formData.tipo}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    tipo: e.target.value as TipoHabitacion,
+                  })
+                }
+                className="field-control cursor-pointer appearance-none pl-11 pr-10"
+              >
+                {TIPOS_HABITACION.map((tipo) => (
+                  <option key={tipo} value={tipo}>
+                    {TIPO_LABEL[tipo]}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gold-600">
+                ▾
+              </span>
+            </div>
           </div>
 
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Acomodación
+            <label htmlFor="room-acomodacion" className="field-label">
+              <span className="text-gold-600">
+                <FaUserFriends />
+              </span>
+              <span>Acomodación</span>
+              <span className="text-gold-600" aria-hidden="true">
+                *
+              </span>
             </label>
-            <select
-              value={formData.acomodacion}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  acomodacion: e.target.value as Acomodacion,
-                })
-              }
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            >
-              {acomodacionesPorTipo[formData.tipo].map((acomodacion) => (
-                <option key={acomodacion} value={acomodacion}>
-                  {acomodacion.charAt(0) +
-                    acomodacion.slice(1).toLowerCase()}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <FaUserFriends className="field-icon" />
+              <select
+                id="room-acomodacion"
+                value={formData.acomodacion}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    acomodacion: e.target.value as Acomodacion,
+                  })
+                }
+                className="field-control cursor-pointer appearance-none pl-11 pr-10"
+              >
+                {acomodacionesPorTipo[formData.tipo].map((acomodacion) => (
+                  <option key={acomodacion} value={acomodacion}>
+                    {acomodacion.charAt(0) + acomodacion.slice(1).toLowerCase()}
+                  </option>
+                ))}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-gold-600">
+                ▾
+              </span>
+            </div>
+            <p className="mt-1.5 text-xs text-ink-400">
+              Solo se muestran las acomodaciones válidas para el tipo
+              seleccionado.
+            </p>
           </div>
 
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
-              Cantidad
+            <label htmlFor="room-cantidad" className="field-label">
+              <span className="text-gold-600">
+                <FaBed />
+              </span>
+              <span>Cantidad</span>
+              <span className="text-gold-600" aria-hidden="true">
+                *
+              </span>
             </label>
-            <input
-              type="number"
-              placeholder="Ingrese la cantidad"
-              value={formData.cantidad}
-              onChange={(e) =>
-                setFormData({ ...formData, cantidad: Number(e.target.value) })
-              }
-              required
-              min="1"
-              className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
-            />
+            <div className="relative">
+              <FaBed className="field-icon" />
+              <input
+                id="room-cantidad"
+                type="number"
+                placeholder="Ingrese la cantidad"
+                value={formData.cantidad}
+                onChange={(e) =>
+                  setFormData({ ...formData, cantidad: Number(e.target.value) })
+                }
+                required
+                min="1"
+                className="field-control pl-11"
+              />
+            </div>
           </div>
-              <br></br>
-          {/* Botón de guardar */}
-          <button
-            type="submit"
-            className="p-2 w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none"
-          >
-            Guardar
+        </div>
+
+        <div className="mt-6 rounded-xl border border-gold-200 bg-gold-50 px-4 py-3 text-xs leading-relaxed text-gold-700">
+          La suma de todas las cantidades no puede superar el número total de
+          habitaciones del hotel.
+        </div>
+
+        {/* Botón de guardar */}
+        <div className="mt-8 border-t border-ink-900/[0.07] pt-6">
+          <button type="submit" className="btn-gold w-full">
+            <FaRegSave />
+            <span>Guardar</span>
           </button>
         </div>
       </form>
