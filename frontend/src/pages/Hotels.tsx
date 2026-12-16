@@ -27,36 +27,8 @@ const Hotels: React.FC = () => {
         </nav>
       </header>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950 text-cream-50">
-        <div className="pointer-events-none absolute -right-32 -top-40 h-[26rem] w-[26rem] rounded-full bg-gold-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-48 -left-24 h-[22rem] w-[22rem] rounded-full bg-gold-400/10 blur-3xl" />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, #f4ead7 1px, transparent 0)",
-            backgroundSize: "26px 26px",
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-14 sm:px-6 sm:pt-20 lg:px-8">
-          <span className="eyebrow !text-gold-300">
-            <span className="h-px w-6 bg-gold-400/70" />
-            Administración hotelera
-          </span>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.08] text-cream-50 sm:text-5xl lg:text-6xl">
-            Una colección de estancias,{" "}
-            <em className="font-normal italic text-gold-300">bajo control</em>
-          </h1>
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-ink-300 sm:text-base">
-            Organiza tus hoteles, define la capacidad de cada propiedad y
-            distribuye sus tipos de habitación con las acomodaciones permitidas.
-          </p>
-        </div>
-      </section>
-
       {/* Contenido principal */}
-      <main className="relative z-10 mx-auto -mt-16 w-full max-w-6xl flex-grow px-4 pb-20 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-6xl flex-grow px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <HotelList />
       </main>
 
