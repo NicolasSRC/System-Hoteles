@@ -1,20 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { getHotels, deleteHotel } from "../services/api";
+import type { Hotel } from "../services/api";
 import { useNavigate } from "react-router-dom";
 import HotelForm from "./HotelForm";
 import Modal from "./Modal";
 import Alert from "./Alert";
 import { toast } from "react-toastify";
 import { FaEdit, FaTrash } from "react-icons/fa";
-
-interface Hotel {
-  id: number;
-  nombre: string;
-  direccion: string;
-  ciudad: string;
-  nit: string;
-  numero_habitaciones: number;
-}
 
 const HotelList: React.FC = () => {
   const [hotels, setHotels] = useState<Hotel[]>([]);

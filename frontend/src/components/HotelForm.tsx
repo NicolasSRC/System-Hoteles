@@ -1,17 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { createHotel, updateHotel } from "../services/api";
+import type { Hotel } from "../services/api";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-
-// Definimos la interfaz Hotel basada en los datos usados
-interface Hotel {
-  id: number;
-  nombre: string;
-  direccion: string;
-  ciudad: string;
-  nit: string;
-  numero_habitaciones: number;
-}
 
 // Props para el componente HotelForm
 interface HotelFormProps {

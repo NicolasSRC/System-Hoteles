@@ -16,7 +16,7 @@ describe('Alert', () => {
   });
 
   it('renderiza confirmación cuando isConfirmation es true', () => {
-    const mockOnConfirm = jest.fn();
+    const mockOnConfirm = vi.fn();
     render(<Alert isOpen={true} onClose={() => {}} message="Confirm?" onConfirm={mockOnConfirm} isConfirmation={true} />);
     expect(screen.getByText('Confirmación')).toBeInTheDocument();
     expect(screen.getByText('Confirm?')).toBeInTheDocument();
@@ -25,7 +25,7 @@ describe('Alert', () => {
   });
 
   it('llama a onConfirm al confirmar', () => {
-    const mockOnConfirm = jest.fn();
+    const mockOnConfirm = vi.fn();
     render(<Alert isOpen={true} onClose={() => {}} message="Confirm?" onConfirm={mockOnConfirm} isConfirmation={true} />);
     fireEvent.click(screen.getByText('Confirmar'));
     expect(mockOnConfirm).toHaveBeenCalled();

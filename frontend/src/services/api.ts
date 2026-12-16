@@ -24,41 +24,45 @@ export interface HotelData {
   numero_habitaciones: number;
 }
 
+// Valores válidos de tipo de habitación y acomodación (espejo de las reglas del backend)
+export type TipoHabitacion = "ESTANDAR" | "JUNIOR" | "SUITE";
+export type Acomodacion = "SENCILLA" | "DOBLE" | "TRIPLE" | "CUADRUPLE";
+
 // Interfaz para un tipo de habitación
 export interface RoomType {
   id: number;
-  tipo: string;
-  acomodacion: string;
+  tipo: TipoHabitacion;
+  acomodacion: Acomodacion;
   cantidad: number;
 }
 
 // Interfaz para los datos enviados al crear/actualizar un tipo de habitación
 export interface RoomTypeData {
-  tipo: "ESTANDAR" | "JUNIOR" | "SUITE";
-  acomodacion: "SENCILLA" | "DOBLE" | "TRIPLE" | "CUADRUPLE";
+  tipo: TipoHabitacion;
+  acomodacion: Acomodacion;
   cantidad: number;
 }
 
 // Obtener lista de hoteles
-export const getHotels = () => api.get("/hoteles");
+export const getHotels = () => api.get<Hotel[]>("/hoteles");
 
 // Crear un hotel
 export const createHotel = (data: HotelData) =>
-  api.post<{ data: Hotel }>("/hoteles", data);
+  api.post<Hotel>("/hoteles", data);
 
 // Obtener un hotel por ID
-export const getHotel = (id: number) => api.get(`/hoteles/${id}`);
+export const getHotel = (id: number) => api.get<Hotel>(`/hoteles/${id}`);
 
 // Actualizar un hotel
 export const updateHotel = (id: number, data: HotelData) =>
-  api.put<{ data: Hotel }>(`/hoteles/${id}`, data);
+  api.put<Hotel>(`/hoteles/${id}`, data);
 
 // Eliminar un hotel
 export const deleteHotel = (id: number) => api.delete<void>(`/hoteles/${id}`);
 
 // Crear un tipo de habitación
 export const createRoomType = (hotelId: number, data: RoomTypeData) =>
-  api.post<{ data: RoomType }>(`/hoteles/${hotelId}/habitaciones`, data);
+  api.post<RoomType>(`/hoteles/${hotelId}/habitaciones`, data);
 
 // Actualizar un tipo de habitación
 export const updateRoomType = (
@@ -66,7 +70,7 @@ export const updateRoomType = (
   id: number,
   data: RoomTypeData
 ) =>
-  api.put<{ data: RoomType }>(`/hoteles/${hotelId}/habitaciones/${id}`, data);
+  api.put<RoomType>(`/hoteles/${hotelId}/habitaciones/${id}`, data);
 
 // Eliminar un tipo de habitación
 export const deleteRoomType = (hotelId: number, id: number) =>

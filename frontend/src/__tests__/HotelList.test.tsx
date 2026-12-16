@@ -2,21 +2,22 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom';
 import HotelList from '../components/HotelList';
 import * as api from '../services/api';
+import { mockResponse } from './testUtils';
 import { useNavigate } from 'react-router-dom'; // Importamos useNavigate para mockearlo
 import '@testing-library/jest-dom';
 
 // Mock global de las funciones de la API
-jest.mock('../services/api', () => ({
-  getHotels: jest.fn(),
-  deleteHotel: jest.fn(),
+vi.mock('../services/api', () => ({
+  getHotels: vi.fn(),
+  deleteHotel: vi.fn(),
 }));
 
 // Mock global de react-router-dom
-jest.mock('react-router-dom', () => {
-  const actualModule = jest.requireActual('react-router-dom'); // Usamos las funcionalidades reales
+vi.mock('react-router-dom', async () => {
+  const actualModule = await vi.importActual<typeof import('react-router-dom')>('react-router-dom'); // Usamos las funcionalidades reales
   return {
     ...actualModule,
-    useNavigate: jest.fn(), // Mockeamos useNavigate como una función vacía
+    useNavigate: vi.fn(), // Mockeamos useNavigate como una función vacía
   };
 });
 
@@ -26,12 +27,12 @@ describe('HotelList', () => {
   ];
 
   beforeEach(() => {
-    (api.getHotels as jest.Mock).mockResolvedValue({ data: mockHotels });
-    (api.deleteHotel as jest.Mock).mockResolvedValue({});
+    vi.mocked(api.getHotels).mockResolvedValue(mockResponse(mockHotels));
+    vi.mocked(api.deleteHotel).mockResolvedValue(mockResponse());
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renderiza la lista de hoteles al cargar', async () => {
@@ -113,9 +114,9 @@ describe('HotelList', () => {
   });
 
   it('navega a los detalles al hacer clic en la card', async () => {
-    const mockNavigate = jest.fn();
+    const mockNavigate = vi.fn();
     // Sobreescribimos el mock de useNavigate para esta prueba específica
-    (useNavigate as jest.Mock).mockReturnValue(mockNavigate);
+    vi.mocked(useNavigate).mockReturnValue(mockNavigate);
 
     await act(async () => {
       render(

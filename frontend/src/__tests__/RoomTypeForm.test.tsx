@@ -1,24 +1,25 @@
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import RoomTypeForm from '../components/RoomTypeForm';
 import * as api from '../services/api';
+import { mockResponse } from './testUtils';
 import '@testing-library/jest-dom';
 
 // Mock global de las funciones de la API
-jest.mock('../services/api', () => ({
-  createRoomType: jest.fn(),
-  updateRoomType: jest.fn(),
+vi.mock('../services/api', () => ({
+  createRoomType: vi.fn(),
+  updateRoomType: vi.fn(),
 }));
 
 describe('RoomTypeForm', () => {
-  const mockOnSave = jest.fn();
+  const mockOnSave = vi.fn();
 
   beforeEach(() => {
-    (api.createRoomType as jest.Mock).mockResolvedValue({});
-    (api.updateRoomType as jest.Mock).mockResolvedValue({});
+    vi.mocked(api.createRoomType).mockResolvedValue(mockResponse());
+    vi.mocked(api.updateRoomType).mockResolvedValue(mockResponse());
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renderiza el formulario para agregar tipo de habitación', () => {

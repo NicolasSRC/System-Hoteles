@@ -8,16 +8,17 @@ import {
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import HotelDetail from "../pages/HotelDetail";
 import * as api from "../services/api";
+import { mockResponse } from "./testUtils";
 import "@testing-library/jest-dom";
 
 // Mock global de las funciones de la API
-jest.mock("../services/api", () => ({
-  getHotel: jest.fn(),
-  deleteHotel: jest.fn(),
-  deleteRoomType: jest.fn(),
+vi.mock("../services/api", () => ({
+  getHotel: vi.fn(),
+  deleteHotel: vi.fn(),
+  deleteRoomType: vi.fn(),
 }));
 
-const mockHotel = {
+const mockHotel: api.Hotel = {
   id: 1,
   nombre: "Hotel A",
   direccion: "Calle 1",
@@ -31,9 +32,9 @@ const mockHotel = {
 
 // Configura el mock antes de todas las pruebas
 beforeAll(() => {
-  (api.getHotel as jest.Mock).mockResolvedValue({ data: mockHotel });
-  (api.deleteHotel as jest.Mock).mockResolvedValue({});
-  (api.deleteRoomType as jest.Mock).mockResolvedValue({});
+  vi.mocked(api.getHotel).mockResolvedValue(mockResponse(mockHotel));
+  vi.mocked(api.deleteHotel).mockResolvedValue(mockResponse());
+  vi.mocked(api.deleteRoomType).mockResolvedValue(mockResponse());
 });
 
 describe("HotelDetail", () => {
@@ -42,7 +43,7 @@ describe("HotelDetail", () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("renderiza los detalles del hotel al cargar", async () => {

@@ -14,7 +14,7 @@ describe('Modal', () => {
   });
 
   it('cierra el modal al hacer clic en el botón cerrar', () => {
-    const mockOnClose = jest.fn();
+    const mockOnClose = vi.fn();
     render(<Modal isOpen={true} onClose={mockOnClose}>Contenido</Modal>);
     fireEvent.click(screen.getByText('×'));
     expect(mockOnClose).toHaveBeenCalled();

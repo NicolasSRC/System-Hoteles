@@ -2,22 +2,23 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom';
 import HotelForm from '../components/HotelForm';
 import * as api from '../services/api';
+import { mockResponse } from './testUtils';
 import '@testing-library/jest-dom';
 
 // Mock global de las funciones de la API
-jest.mock('../services/api', () => ({
-  createHotel: jest.fn(),
-  updateHotel: jest.fn(), // Añadimos el mock para updateHotel
+vi.mock('../services/api', () => ({
+  createHotel: vi.fn(),
+  updateHotel: vi.fn(), // Añadimos el mock para updateHotel
 }));
 
 describe('HotelForm', () => {
   beforeEach(() => {
-    (api.createHotel as jest.Mock).mockResolvedValue({});
-    (api.updateHotel as jest.Mock).mockResolvedValue({});
+    vi.mocked(api.createHotel).mockResolvedValue(mockResponse());
+    vi.mocked(api.updateHotel).mockResolvedValue(mockResponse());
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renderiza todos los campos y botones en modo agregar', () => {

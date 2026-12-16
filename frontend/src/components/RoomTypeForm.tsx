@@ -1,24 +1,14 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import { createRoomType, updateRoomType } from "../services/api";
+import type { Acomodacion, RoomType, RoomTypeData, TipoHabitacion } from "../services/api";
+import { ACOMODACIONES_POR_TIPO, TIPO_LABEL, TIPOS_HABITACION } from "../constants/roomTypes";
 import { toast } from "react-toastify";
 
 // Props para el componente RoomTypeForm
 interface RoomTypeFormProps {
   hotelId: number; // ID del hotel al que pertenece el tipo de habitación
-  roomType?: {
-    id: number;
-    tipo: string;
-    acomodacion: string;
-    cantidad: number;
-  }; // Datos del tipo de habitación para edición (opcional)
+  roomType?: RoomType; // Datos del tipo de habitación para edición (opcional)
   onSave: () => void; // Función para cerrar el modal y recargar datos
-}
-
-// Tipamos el estado formData
-interface RoomTypeData {
-  tipo: "ESTANDAR" | "JUNIOR" | "SUITE";
-  acomodacion: "SENCILLA" | "DOBLE" | "TRIPLE" | "CUADRUPLE";
-  cantidad: number;
 }
 
 // Componente para crear o editar un tipo de habitación mediante un formulario
@@ -28,35 +18,20 @@ const RoomTypeForm: React.FC<RoomTypeFormProps> = ({
   onSave,
 }) => {
   const [formData, setFormData] = useState<RoomTypeData>({
-    tipo: (roomType?.tipo as "ESTANDAR" | "JUNIOR" | "SUITE") || "ESTANDAR",
-    acomodacion:
-      (roomType?.acomodacion as "SENCILLA" | "DOBLE" | "TRIPLE" | "CUADRUPLE") ||
-      "SENCILLA",
-    cantidad: roomType?.cantidad || 0,
+    tipo: roomType?.tipo ?? "ESTANDAR",
+    acomodacion: roomType?.acomodacion ?? "SENCILLA",
+    cantidad: roomType?.cantidad ?? 0,
   });
 
-  // Opciones válidas de acomodación según el tipo de habitación (memoizado)
-  const acomodacionesPorTipo = useMemo<{
-    [key in "ESTANDAR" | "JUNIOR" | "SUITE"]: string[];
-  }>(
-    () => ({
-      ESTANDAR: ["SENCILLA", "DOBLE"],
-      JUNIOR: ["TRIPLE", "CUADRUPLE"],
-      SUITE: ["SENCILLA", "DOBLE", "TRIPLE"],
-    }),
-    []
-  );
+  // Opciones válidas de acomodación según el tipo de habitación
+  const acomodacionesPorTipo = ACOMODACIONES_POR_TIPO;
 
   // Ajusta la acomodación si cambia el tipo y no es válida
   useEffect(() => {
     if (!acomodacionesPorTipo[formData.tipo].includes(formData.acomodacion)) {
       setFormData((prev) => ({
         ...prev,
-        acomodacion: acomodacionesPorTipo[formData.tipo][0] as
-          | "SENCILLA"
-          | "DOBLE"
-          | "TRIPLE"
-          | "CUADRUPLE",
+        acomodacion: acomodacionesPorTipo[formData.tipo][0],
       }));
     }
   }, [formData.tipo, formData.acomodacion, acomodacionesPorTipo]);
@@ -119,14 +94,16 @@ const RoomTypeForm: React.FC<RoomTypeFormProps> = ({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  tipo: e.target.value as "ESTANDAR" | "JUNIOR" | "SUITE",
+                  tipo: e.target.value as TipoHabitacion,
                 })
               }
               className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"
             >
-              <option value="ESTANDAR">Estándar</option>
-              <option value="JUNIOR">Junior</option>
-              <option value="SUITE">Suite</option>
+              {TIPOS_HABITACION.map((tipo) => (
+                <option key={tipo} value={tipo}>
+                  {TIPO_LABEL[tipo]}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -139,11 +116,7 @@ const RoomTypeForm: React.FC<RoomTypeFormProps> = ({
               onChange={(e) =>
                 setFormData({
                   ...formData,
-                  acomodacion: e.target.value as
-                    | "SENCILLA"
-                    | "DOBLE"
-                    | "TRIPLE"
-                    | "CUADRUPLE",
+                  acomodacion: e.target.value as Acomodacion,
                 })
               }
               className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 ease-in-out"

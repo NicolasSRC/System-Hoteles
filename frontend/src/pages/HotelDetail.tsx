@@ -1,29 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getHotel, deleteRoomType } from "../services/api";
+import type { Hotel, RoomType } from "../services/api";
 import RoomTypeForm from "../components/RoomTypeForm";
 import Modal from "../components/Modal";
 import Alert from "../components/Alert";
 import { FaHome, FaEdit, FaTrash } from "react-icons/fa";
 import { toast } from "react-toastify";
-
-// Definimos las interfaces basadas en los datos usados
-interface RoomType {
-  id: number;
-  tipo: string;
-  acomodacion: string;
-  cantidad: number;
-}
-
-interface Hotel {
-  id: number;
-  nombre: string;
-  direccion: string;
-  ciudad: string;
-  nit: string;
-  numero_habitaciones: number;
-  tipos_habitacion: RoomType[];
-}
 
 const HotelDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -53,11 +36,12 @@ const HotelDetail: React.FC = () => {
   };
 
   const confirmDeleteRoomType = (roomId: number) => {
+    if (!hotel) return;
     deleteRoomType(Number(id), roomId)
       .then(() => {
         setHotel({
-          ...hotel!,
-          tipos_habitacion: hotel!.tipos_habitacion.filter(
+          ...hotel,
+          tipos_habitacion: (hotel.tipos_habitacion ?? []).filter(
             (r) => r.id !== roomId
           ),
         });
@@ -147,7 +131,7 @@ const HotelDetail: React.FC = () => {
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {hotel.tipos_habitacion.map((room) => (
+          {(hotel.tipos_habitacion ?? []).map((room) => (
             <div
               key={room.id}
               className="group bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 cursor-pointer border border-gray-200 p-6 relative"
