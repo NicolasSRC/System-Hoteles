@@ -26,7 +26,7 @@ Documentación detallada:
 - [`frontend/README.md`](frontend/README.md) — stack, scripts, estructura, tests.
 - [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) — casos de uso y requisitos.
 - [`docs/diagrama-uml.png`](docs/diagrama-uml.png) — diagrama UML.
-- [`docs/INFORME-ESTADO.md`](docs/INFORME-ESTADO.md) — informe de estado actual y mejoras.
+- [`docs/GUIA-PASO-A-PASO.md`](docs/GUIA-PASO-A-PASO.md) — guía paso a paso para instalar la BD (dump), ejecutar en local y desplegar todo en la nube.
 
 ## Inicio rápido (paso a paso)
 

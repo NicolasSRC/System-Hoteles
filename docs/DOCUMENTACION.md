@@ -57,6 +57,8 @@ end note
 - frontend/: React con Vite, interfaz administrativa.
 
 ## INSTRUCCIONES DE DESPLIEGUE
+
+> Guia detallada y actualizada: [GUIA-PASO-A-PASO.md](GUIA-PASO-A-PASO.md)
 Local:
 - Backend:
   1. Clonar: `git clone https://github.com/NicolasSRC/System-Hoteles.git`.
